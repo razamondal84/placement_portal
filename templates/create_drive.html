@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Placement Drive</h2>
+<div class="card mt-4">
+    <div class="card-body">
+        <form action="/create_drive" method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Drive Name:</label>
+                    <input type="text" name="drive_name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Job Title:</label>
+                    <input type="text" name="job_title" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label>Job Description:</label>
+                <textarea name="job_description" class="form-control" rows="3" required></textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Salary:</label>
+                    <input type="text" name="salary" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Location:</label>
+                    <input type="text" name="location" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Application Deadline:</label>
+                    <input type="date" name="application_deadline" class="form-control" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Submit for Approval</button>
+            <a href="/company_dashboard" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

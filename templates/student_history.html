@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Application History</h2>
+    <a href="/student_dashboard" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<table class="table table-bordered table-striped bg-white mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Sr No.</th>
+            <th>Company Name</th>
+            <th>Job Title</th>
+            <th>Interview Mode</th>
+            <th>Results (Status)</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in history %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ app.drive.company.company_name }}</td>
+            <td>{{ app.drive.job_title }}</td>
+            <td>{{ app.interview_mode }}</td>
+            <td>
+                {% if app.status == 'Selected' %}
+                    <span class="text-success fw-bold">{{ app.status }}</span>
+                {% elif app.status == 'Rejected' %}
+                    <span class="text-danger fw-bold">{{ app.status }}</span>
+                {% else %}
+                    <span class="text-primary fw-bold">{{ app.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ app.remarks }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">You have not applied to any drives yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
